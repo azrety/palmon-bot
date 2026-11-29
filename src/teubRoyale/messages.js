@@ -1,97 +1,30 @@
-const { getEmoji } = require("./profiles");
+﻿const { getEmoji } = require("./profiles");
 
-function fightStart(player1, player2) {
-    const p1 = getEmoji(player1.name);
-    const p2 = getEmoji(player2.name);
+function fightMessage(match, result, arena) {
+  const winnerEmoji = getEmoji(result.winner.name);
+  const loserEmoji = getEmoji(result.loser.name);
 
-    return `
-⚔️ COMBAT / FIGHT
+  const t4Note = result.t4Counted
+    ? ""
+    : "\nℹ️ L’équipe 4 n’est pas comptée : les deux joueurs doivent l’avoir. / Team 4 is excluded unless both players have one.";
 
-${p1} ${player1.name} VS ${p2} ${player2.name}
-`;
+  return [
+    `⚔️ **${match.p1.name} VS ${match.p2.name}**`,
+    `🏟️ ${arena.fr} / ${arena.en}`,
+    "🇫🇷 Deux monstres vont s'affronter !  🇬🇧 Two monsters are about to clash!",
+    "🇫🇷 Un moment historique est en train de se produire !  🇬🇧 History is being written!",
+    "🇫🇷 Quel combat incroyable !  🇬🇧 What an incredible fight!",
+    `🏆 ${winnerEmoji} **${result.winner.name} gagne / wins !**`,
+    `📊 Score : ${winnerEmoji} ${result.winner.name} **${result.winnerScore}** — ${loserEmoji} ${result.loser.name} **${result.loserScore}**${t4Note}`
+  ].join("\n");
 }
-
-
-
-function fightResult(result) {
-    const winnerEmoji = getEmoji(result.winner.name);
-    const loserEmoji = getEmoji(result.loser.name);
-
-    return `
-🏆 RESULTAT / RESULT
-
-🇫🇷 ✅ ${winnerEmoji} ${result.winner.name} gagne !
-🇬🇧 ✅ ${winnerEmoji} ${result.winner.name} wins!
-
-📊 SCORE
-
-${winnerEmoji} ${result.winner.name} : ${result.winnerScore}
-
-${loserEmoji} ${result.loser.name} : ${result.loserScore}
-`;
-}
-
-
 
 function champion(player) {
-    const emoji = getEmoji(player.name);
-
-    return `
-🍆 TEUB ROYALE
-
-🏆 CHAMPION
-
-${emoji} ${player.name}
-
-🇫🇷 remporte le tournoi !
-
-🇬🇧 wins the tournament!
-`;
+  return `🏆 CHAMPION : ${getEmoji(player.name)} **${player.name}** remporte le tournoi ! / wins the tournament!`;
 }
 
-
-function roundStart(number){
-
-return `
-🔥 ROUND ${number}
-
-🇫🇷 Les combats commencent !
-🇬🇧 The battles begin!
-`;
-
+function roundEnd(number, delay) {
+  return `⏸️ Fin du round ${number}. Prochain round dans ${delay} seconde(s) / Next round in ${delay} second(s).`;
 }
 
-
-
-function roundEnd(number){
-
-return `
-⏸️ FIN DU ROUND ${number}
-
-🇫🇷 Préparation du prochain tour...
-🇬🇧 Preparing the next round...
-`;
-
-}
-
-function roundEnd(number, delai){
-
-return `
-⏸️ FIN DU ROUND ${number}
-
-🇫🇷 Préparation du prochain tour dans ${delai} secondes...
-🇬🇧 Preparing the next round in ${delai} seconds...
-`;
-
-}
-
-
-module.exports = {
-
-fightStart,
-fightResult,
-champion,
-roundStart,
-roundEnd
-
-};
+module.exports = { fightMessage, champion, roundEnd };

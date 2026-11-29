@@ -1,4 +1,4 @@
-const { postSheetApi } = require("../services/sheets");
+﻿const { postSheetApi } = require("../services/sheets");
 const { createBracket } = require("../teubRoyale/bracket");
 const { playMatch, startRound, endRound, wait } = require("../teubRoyale/events");
 const { createSession, getSession, clearSession } = require("../teubRoyale/session");
@@ -6,7 +6,7 @@ const { renderUpcomingRounds } = require("../teubRoyale/renderer");
 const { champion: championMessage } = require("../teubRoyale/messages");
 
 module.exports = {
-  name: "teub-royale",
+  name: "battle-royale",
   async execute(interaction) {
     await interaction.deferReply();
     const key = interaction.channelId;
@@ -17,10 +17,10 @@ module.exports = {
 
     const mode = interaction.options.getString("mode");
     const control = interaction.options.getString("controle");
-    const delai = interaction.options.getInteger("delai") ?? 5;
-    const delaiRound = interaction.options.getInteger("delai_round") ?? 10;
-    const joueursOption = interaction.options.getString("joueurs");
-    const exclureOption = interaction.options.getString("exclure");
+    const delay = interaction.options.getInteger("delai") ?? 5;
+    const roundDelay = interaction.options.getInteger("delai_round") ?? 10;
+    const includeOption = interaction.options.getString("joueurs");
+    const excludeOption = interaction.options.getString("exclure");
 
     const data = await postSheetApi({ action: "getplayers" });
     if (!data?.success || !Array.isArray(data.players)) {
@@ -28,12 +28,12 @@ module.exports = {
     }
 
     let players = data.players.filter(player => player?.name);
-    if (joueursOption) {
-      const included = joueursOption.split(",").map(name => name.trim().toLowerCase()).filter(Boolean);
+    if (includeOption) {
+      const included = includeOption.split(",").map(name => name.trim().toLowerCase()).filter(Boolean);
       players = players.filter(player => included.includes(player.name.toLowerCase()));
     }
-    if (exclureOption) {
-      const excluded = exclureOption.split(",").map(name => name.trim().toLowerCase()).filter(Boolean);
+    if (excludeOption) {
+      const excluded = excludeOption.split(",").map(name => name.trim().toLowerCase()).filter(Boolean);
       players = players.filter(player => !excluded.includes(player.name.toLowerCase()));
     }
     if (players.length < 2) {
@@ -41,14 +41,14 @@ module.exports = {
     }
 
     const randomize = mode === "random";
-    const round = createBracket(players, true);
+    const firstRound = createBracket(players, true);
     const sessionCreated = createSession(key, {
       mode,
       control,
-      delai,
-      delaiRound,
+      delai: delay,
+      delaiRound: roundDelay,
       roundNumber: 1,
-      round,
+      round: firstRound,
       winners: [],
       currentMatch: 0,
       roundComplete: false,
@@ -60,9 +60,9 @@ module.exports = {
 
     if (control === "manual") {
       try {
-        await startRound(1, interaction);
+        await startRound(1, interaction, firstRound);
         await interaction.editReply(
-          "🍆 TEUB ROYALE — mode présentateur activé. Utilisez /teub-next pour lancer les combats."
+          "🏆 Tournoi prêt. Utilisez /battle-next pour lancer chaque combat, puis /battle-round pour passer à la manche suivante."
         );
       } catch (error) {
         clearSession(key);
@@ -72,14 +72,13 @@ module.exports = {
     }
 
     try {
-      await interaction.editReply("🔥 Tournoi lancé en mode automatique.");
-
-      let currentRound = round;
+      await interaction.editReply("🏆 Tournoi lancé en mode automatique.");
+      let currentRound = firstRound;
       let roundNumber = 1;
       let tournamentChampion = null;
 
       while (!tournamentChampion) {
-        await startRound(roundNumber, interaction);
+        await startRound(roundNumber, interaction, currentRound);
         const winners = [];
 
         for (const match of currentRound) {
@@ -87,7 +86,7 @@ module.exports = {
             winners.push(match.p1);
             continue;
           }
-          winners.push(await playMatch(match, interaction, delai));
+          winners.push(await playMatch(match, interaction, delay));
         }
 
         if (winners.length === 1) {
@@ -95,12 +94,12 @@ module.exports = {
           break;
         }
 
-        await endRound(roundNumber, delaiRound, interaction);
+        await endRound(roundNumber, roundDelay, interaction);
         if (roundNumber === 1 && mode === "bracket") {
-          const upcomingRounds = renderUpcomingRounds(round);
+          const upcomingRounds = renderUpcomingRounds(firstRound);
           if (upcomingRounds) await interaction.channel.send(upcomingRounds);
         }
-        await wait(delaiRound);
+        await wait(roundDelay);
         currentRound = createBracket(winners, randomize);
         roundNumber += 1;
       }

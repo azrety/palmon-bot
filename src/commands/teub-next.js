@@ -1,4 +1,4 @@
-const { getSession, updateSession } = require("../teubRoyale/session");
+﻿const { getSession, updateSession } = require("../teubRoyale/session");
 const { playMatch } = require("../teubRoyale/events");
 const { renderUpcomingRounds } = require("../teubRoyale/renderer");
 
@@ -8,15 +8,10 @@ function channelKey(interaction) {
 
 async function finishMatch(interaction, session) {
   session.currentMatch += 1;
-
-  if (session.currentMatch < session.round.length) {
-    return;
-  }
+  if (session.currentMatch < session.round.length) return;
 
   updateSession(channelKey(interaction), { roundComplete: true });
-  await interaction.channel.send(
-    `⏸️ FIN DU ROUND ${session.roundNumber}\n\nTous les combats sont terminés.`
-  );
+  await interaction.channel.send(`⏸️ Fin du round ${session.roundNumber}.`);
 
   if (session.roundNumber === 1 && session.mode === "bracket") {
     const upcomingRounds = renderUpcomingRounds(session.round);
@@ -25,7 +20,7 @@ async function finishMatch(interaction, session) {
 }
 
 module.exports = {
-  name: "teub-next",
+  name: "battle-next",
   async execute(interaction) {
     const key = channelKey(interaction);
     const session = getSession(key);
@@ -37,7 +32,7 @@ module.exports = {
       return interaction.reply({ content: "⏳ Un combat est déjà en cours dans ce salon.", ephemeral: true });
     }
     if (session.roundComplete || session.currentMatch >= session.round.length) {
-      return interaction.reply({ content: "⚠️ Le round est terminé. Utilisez /teub-round.", ephemeral: true });
+      return interaction.reply({ content: "⚠️ Le round est terminé. Utilisez /battle-round.", ephemeral: true });
     }
 
     const match = session.round[session.currentMatch];
@@ -45,12 +40,12 @@ module.exports = {
     try {
       if (!match.p2) {
         session.winners.push(match.p1);
-        await interaction.reply(`🛡️ ${match.p1.name} passe automatiquement au prochain round.`);
+        await interaction.reply(`🛡️ ${match.p1.name} passe au prochain round sans combat.`);
         await finishMatch(interaction, session);
         return;
       }
 
-      await interaction.reply({ content: "🎙️ Combat lancé dans le salon.", ephemeral: true });
+      await interaction.reply({ content: "Combat lancé.", ephemeral: true });
       const winner = await playMatch(match, interaction, session.delai);
       session.winners.push(winner);
       await finishMatch(interaction, session);

@@ -1,36 +1,26 @@
-const { shuffle } = require("./random");
+﻿const { fight } = require("./engine");
+const { fightMessage, roundEnd } = require("./messages");
+const { randomArena } = require("./arena");
+const { renderRoundTable } = require("./renderer");
 
 function wait(seconds) {
   return new Promise(resolve => setTimeout(resolve, seconds * 1000));
 }
 
-async function playMatch(match, interaction, delai) {
-  await interaction.channel.send(fightStart(match.p1, match.p2));
-  const arena = randomArena();
-  await interaction.channel.send(`🏟️ ARÈNE / ARENA\n\n🇫🇷 ${arena.fr}\n🇬🇧 ${arena.en}`);
-  await interaction.channel.send(bilingual(fightStartComments));
-  await interaction.channel.send(bilingual(battleComments));
-  await interaction.channel.send(bilingual(victoryComments));
-
+async function playMatch(match, interaction, delay) {
   const result = fight(match.p1, match.p2);
-  await interaction.channel.send(fightResult(result));
-  await wait(delai);
+  const arena = randomArena();
+  await interaction.channel.send(fightMessage(match, result, arena));
+  await wait(delay);
   return result.winner;
 }
 
-async function startRound(roundNumber, interaction) {
-  await interaction.channel.send(roundStart(roundNumber));
+async function startRound(roundNumber, interaction, matches) {
+  await interaction.channel.send(renderRoundTable(roundNumber, matches));
 }
 
-async function endRound(roundNumber, delai, interaction) {
-  await interaction.channel.send(roundEnd(roundNumber, delai));
+async function endRound(roundNumber, delay, interaction) {
+  await interaction.channel.send(roundEnd(roundNumber, delay));
 }
-
-const { fight } = require("./engine");
-const { fightStart, fightResult, roundStart, roundEnd } = require("./messages");
-const { bilingual, fightStartComments, battleComments, victoryComments } = require("./random");
-const { randomArena } = require("./arena");
 
 module.exports = { playMatch, startRound, endRound, wait };
-
-

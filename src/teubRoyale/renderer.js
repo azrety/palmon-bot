@@ -1,5 +1,16 @@
-function getName(player) {
+﻿function getName(player) {
   return player?.name || "BYE";
+}
+
+function renderRoundTable(roundNumber, matches) {
+  const rows = matches.map((match, index) => {
+    const p1 = getName(match.p1);
+    const p2 = getName(match.p2);
+    return match.p2
+      ? `⚔️ Combat ${index + 1} : ${p1} VS ${p2}`
+      : `🛡️ Combat ${index + 1} : ${p1} passe au round suivant (BYE)`;
+  });
+  return [`🔥 ROUND ${roundNumber}`, ...rows].join("\n");
 }
 
 function renderUpcomingRounds(firstRound) {
@@ -22,8 +33,12 @@ function renderUpcomingRounds(firstRound) {
 
     roundNumber += 1;
     message += `\n🔥 ROUND ${roundNumber}\n`;
-    nextRound.forEach(match => {
-      message += `⚔️ ${getName(match.p1)} VS ${getName(match.p2)}\n`;
+    nextRound.forEach((match, index) => {
+      const p1 = getName(match.p1);
+      const p2 = getName(match.p2);
+      message += match.p2
+        ? `⚔️ Vainqueur combat ${index * 2 + 1} VS ${p2}\n`
+        : `🛡️ ${p1} VS BYE\n`;
     });
     matches = nextRound;
   }
@@ -31,4 +46,4 @@ function renderUpcomingRounds(firstRound) {
   return message.trim();
 }
 
-module.exports = { renderUpcomingRounds };
+module.exports = { renderRoundTable, renderUpcomingRounds };

@@ -1,4 +1,4 @@
-const { REST, Routes, SlashCommandBuilder } = require("discord.js");
+﻿const { REST, Routes, SlashCommandBuilder } = require("discord.js");
 const config = require("../config");
 
 function buildCommands() {
@@ -57,7 +57,7 @@ function buildCommands() {
       // ---------------- UPGRADE ----------------
     new SlashCommandBuilder()
       .setName("upgrade")
-      .setDescription("Améliorer les stats d’un joueur")
+      .setDescription("AmÃ©liorer les stats dâ€™un joueur")
       .addStringOption(o =>
         o.setName("name")
           .setDescription("Nom du joueur")
@@ -96,7 +96,7 @@ function buildCommands() {
       // ---------------- PEREFLOFLO ----------------
     new SlashCommandBuilder()
       .setName("perefloflo")
-      .setDescription("Introduction du Père Floflo"),
+      .setDescription("Introduction du PÃ¨re Floflo"),
 
       //  ---------------- PINGOUIN ----------------
     new SlashCommandBuilder()
@@ -104,14 +104,14 @@ function buildCommands() {
       .setDescription("Alerter un membre pour un pingouin roi spectral")
       .addUserOption(o =>
         o.setName("membre")
-          .setDescription("Membre à prévenir")
+          .setDescription("Membre Ã  prÃ©venir")
           .setRequired(true)
       ),
 
       // ---------------- SPAM MEDIA ----------------
     new SlashCommandBuilder()
       .setName("spammedia")
-      .setDescription("Envoie plusieurs fois une image/gif ou un media aléatoire local")
+      .setDescription("Envoie plusieurs fois une image/gif ou un media alÃ©atoire local")
       .addIntegerOption(o =>
         o.setName("nombre")
           .setDescription("Nombre d'envois, entre 1 et 10")
@@ -121,7 +121,7 @@ function buildCommands() {
       )
       .addAttachmentOption(o =>
         o.setName("media")
-          .setDescription("Image ou gif à envoyer")
+          .setDescription("Image ou gif Ã  envoyer")
           .setRequired(false)
       )
       .addStringOption(o =>
@@ -150,7 +150,7 @@ function buildCommands() {
     // ---------------- ARCHIVE ARCTIQUE ----------------
     new SlashCommandBuilder()
       .setName("archivearctique")
-      .setDescription("Créer une archive des bases arctique")
+      .setDescription("CrÃ©er une archive des bases arctique")
       .addStringOption(o =>
         o.setName("nom")
           .setDescription("Nom de la guilde adverse pour archive arctique")
@@ -168,14 +168,14 @@ function buildCommands() {
       )
       .addStringOption(o =>
         o.setName("joueur2")
-          .setDescription("Deuxième joueur")
+          .setDescription("DeuxiÃ¨me joueur")
           .setRequired(true)
       ),
 
-      // ---------------- TEUB ROYALE ----------------
+      // ---------------- BATTLE ROYALE ----------------
         new SlashCommandBuilder()
-        .setName("teub-royale")
-        .setDescription("Lancer une Teub Royale")
+        .setName("battle-royale")
+        .setDescription("Lancer un tournoi Battle Royale")
         .addStringOption(o =>
           o.setName("mode")
             .setDescription("Mode du tournoi")
@@ -190,13 +190,13 @@ function buildCommands() {
             .setDescription("Mode de gestion du tournoi")
             .setRequired(true)
             .addChoices(
-              { name: "🤖 Automatique", value: "auto" },
-              { name: "🎙️ Présentateur", value: "manual" }
+              { name: "ðŸ¤– Automatique", value: "auto" },
+              { name: "ðŸŽ™ï¸ PrÃ©sentateur", value: "manual" }
             )
         )
         .addIntegerOption(o =>
           o.setName("delai")
-            .setDescription("Délai entre les combats (secondes)")
+            .setDescription("DÃ©lai entre les combats (secondes)")
             .setRequired(false)
             .setMinValue(1)
             .setMaxValue(30)
@@ -210,21 +210,21 @@ function buildCommands() {
         )
         .addStringOption(o =>
           o.setName("joueurs")
-            .setDescription("Joueurs à inclure (séparés par des virgules)")
+            .setDescription("Joueurs Ã  inclure (sÃ©parÃ©s par des virgules)")
             .setRequired(false)
         )
         .addStringOption(o =>
           o.setName("exclure")
-            .setDescription("Joueurs à exclure (séparés par des virgules)")
+            .setDescription("Joueurs Ã  exclure (sÃ©parÃ©s par des virgules)")
             .setRequired(false)
         ),
 
         new SlashCommandBuilder()
-        .setName("teub-next")
-        .setDescription("Lancer le prochain combat de la Teub Royale"),
+        .setName("battle-next")
+        .setDescription("Lancer le prochain combat"),
         new SlashCommandBuilder()
-        .setName("teub-round")
-        .setDescription("Lancer le prochain round de la Teub Royale"),
+        .setName("battle-round")
+        .setDescription("Passer au round suivant"),
 // ------------ STATS PLAYERS ---------------
 
           new SlashCommandBuilder()
@@ -232,12 +232,12 @@ function buildCommands() {
           .setDescription("Voir les puissances totales des joueurs")
           .addStringOption(o =>
             o.setName("mise_a_jour")
-              .setDescription("Filtrer les joueurs selon leur dernière mise à jour")
+              .setDescription("Filtrer les joueurs selon leur derniÃ¨re mise Ã  jour")
               .setRequired(false)
               .addChoices(
                 { name: "Tous les joueurs", value: "tous" },
                 { name: "Moins de 7 jours", value: "moins_7" },
-                { name: "Jusqu'à 14 jours", value: "jusqua_14" }
+                { name: "Jusqu'Ã  14 jours", value: "jusqua_14" }
               )
           )
 
@@ -252,9 +252,10 @@ async function registerCommands() {
     { body: buildCommands() }
   );
 
-  console.log("✅ Commands OK");
+  console.log("âœ… Commands OK");
 }
 
 module.exports = {
   registerCommands
 };
+

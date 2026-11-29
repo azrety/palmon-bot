@@ -1,10 +1,10 @@
-const { getSession, updateSession, clearSession } = require("../teubRoyale/session");
+﻿const { getSession, updateSession, clearSession } = require("../teubRoyale/session");
 const { createBracket } = require("../teubRoyale/bracket");
-const { roundStart } = require("../teubRoyale/messages");
+const { startRound } = require("../teubRoyale/events");
 const { champion } = require("../teubRoyale/messages");
 
 module.exports = {
-  name: "teub-round",
+  name: "battle-round",
   async execute(interaction) {
     const key = interaction.channelId;
     const session = getSession(key);
@@ -16,7 +16,7 @@ module.exports = {
       return interaction.reply({ content: "⏳ Attendez la fin du combat en cours.", ephemeral: true });
     }
     if (!session.roundComplete) {
-      return interaction.reply({ content: "⚠️ Terminez d’abord tous les combats avec /teub-next.", ephemeral: true });
+      return interaction.reply({ content: "⚠️ Terminez d’abord tous les combats avec /battle-next.", ephemeral: true });
     }
 
     if (session.winners.length === 1) {
@@ -41,6 +41,7 @@ module.exports = {
       roundComplete: false
     });
 
-    await interaction.reply(roundStart(nextNumber));
+    await interaction.reply({ content: `Manche ${nextNumber} préparée.`, ephemeral: true });
+    await startRound(nextNumber, interaction, nextRound);
   }
 };
