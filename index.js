@@ -18,7 +18,7 @@ const client = new Client({
   ]
 });
 
-client.once("ready", async () => {
+client.once("clientReady", async () => {
   console.log("Bot ready");
   await registerCommands();
 });
@@ -33,3 +33,4 @@ console.log("Bot ready !");
 client.login(config.token)
   .then(() => console.log("✅ Connecté à Discord"))
   .catch(err => console.error("❌ Login error:", err));
+
