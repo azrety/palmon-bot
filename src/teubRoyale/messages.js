@@ -1,22 +1,19 @@
 ﻿const { getEmoji } = require("./profiles");
 
-function fightMessage(match, result, arena) {
+function fightMessage(match, result, arena, commentary) {
   const winnerEmoji = getEmoji(result.winner.name);
   const loserEmoji = getEmoji(result.loser.name);
-
   const t4Note = result.t4Counted
     ? ""
-    : "\nℹ️ L’équipe 4 n’est pas comptée : les deux joueurs doivent l’avoir. / Team 4 is excluded unless both players have one.";
+    : "\n\nℹ️ L’équipe 4 n’est pas comptée : les deux joueurs doivent l’avoir. / Team 4 is excluded unless both players have one.";
 
-  return [
-    `⚔️ **${match.p1.name} VS ${match.p2.name}**`,
-    `🏟️ ${arena.fr} / ${arena.en}`,
-    "🇫🇷 Deux monstres vont s'affronter !  🇬🇧 Two monsters are about to clash!",
-    "🇫🇷 Un moment historique est en train de se produire !  🇬🇧 History is being written!",
-    "🇫🇷 Quel combat incroyable !  🇬🇧 What an incredible fight!",
-    `🏆 ${winnerEmoji} **${result.winner.name} gagne / wins !**`,
-    `📊 Score : ${winnerEmoji} ${result.winner.name} **${result.winnerScore}** — ${loserEmoji} ${result.loser.name} **${result.loserScore}**${t4Note}`
-  ].join("\n");
+  return `${commentary}
+
+⚔️ **${match.p1.name} VS ${match.p2.name}**
+🏟️ ${arena.fr} / ${arena.en}
+
+🏆 ${winnerEmoji} **${result.winner.name} gagne / wins !**
+📊 Score : ${winnerEmoji} ${result.winner.name} **${result.winnerScore}** — ${loserEmoji} ${result.loser.name} **${result.loserScore}**${t4Note}`;
 }
 
 function champion(player) {

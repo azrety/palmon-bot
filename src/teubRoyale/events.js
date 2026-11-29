@@ -2,6 +2,7 @@
 const { fightMessage, roundEnd } = require("./messages");
 const { randomArena } = require("./arena");
 const { renderRoundTable } = require("./renderer");
+const { randomFrom, bilingual, fightStartComments, battleComments, victoryComments } = require("./random");
 
 function wait(seconds) {
   return new Promise(resolve => setTimeout(resolve, seconds * 1000));
@@ -10,7 +11,9 @@ function wait(seconds) {
 async function playMatch(match, interaction, delay) {
   const result = fight(match.p1, match.p2);
   const arena = randomArena();
-  await interaction.channel.send(fightMessage(match, result, arena));
+  const comments = [...fightStartComments, ...battleComments, ...victoryComments];
+  const commentary = bilingual(randomFrom(comments)).trim();
+  await interaction.channel.send(fightMessage(match, result, arena, commentary));
   await wait(delay);
   return result.winner;
 }
