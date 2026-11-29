@@ -174,7 +174,7 @@ function buildCommands() {
 
       // ---------------- BATTLE ROYALE ----------------
         new SlashCommandBuilder()
-        .setName("battle-royale")
+        .setName("teub-royale")
         .setDescription("Lancer un tournoi Battle Royale")
         .addStringOption(o =>
           o.setName("mode")
@@ -220,10 +220,10 @@ function buildCommands() {
         ),
 
         new SlashCommandBuilder()
-        .setName("battle-next")
+        .setName("teub-next")
         .setDescription("Lancer le prochain combat"),
         new SlashCommandBuilder()
-        .setName("battle-round")
+        .setName("teub-round")
         .setDescription("Passer au round suivant"),
 // ------------ STATS PLAYERS ---------------
 
@@ -258,4 +258,5 @@ async function registerCommands() {
 module.exports = {
   registerCommands
 };
+
 

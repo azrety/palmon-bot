@@ -6,7 +6,7 @@ const { renderUpcomingRounds } = require("../teubRoyale/renderer");
 const { champion: championMessage } = require("../teubRoyale/messages");
 
 module.exports = {
-  name: "battle-royale",
+  name: "teub-royale",
   async execute(interaction) {
     await interaction.deferReply();
     const key = interaction.channelId;
@@ -62,7 +62,7 @@ module.exports = {
       try {
         await startRound(1, interaction, firstRound);
         await interaction.editReply(
-          "🏆 Tournoi prêt. Utilisez /battle-next pour lancer chaque combat, puis /battle-round pour passer à la manche suivante."
+          "🏆 Tournoi prêt. Utilisez /teub-next pour lancer chaque combat, puis /teub-round pour passer à la manche suivante."
         );
       } catch (error) {
         clearSession(key);
@@ -110,3 +110,4 @@ module.exports = {
     }
   }
 };
+

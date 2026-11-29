@@ -20,7 +20,7 @@ async function finishMatch(interaction, session) {
 }
 
 module.exports = {
-  name: "battle-next",
+  name: "teub-next",
   async execute(interaction) {
     const key = channelKey(interaction);
     const session = getSession(key);
@@ -32,7 +32,7 @@ module.exports = {
       return interaction.reply({ content: "⏳ Un combat est déjà en cours dans ce salon.", ephemeral: true });
     }
     if (session.roundComplete || session.currentMatch >= session.round.length) {
-      return interaction.reply({ content: "⚠️ Le round est terminé. Utilisez /battle-round.", ephemeral: true });
+      return interaction.reply({ content: "⚠️ Le round est terminé. Utilisez /teub-round.", ephemeral: true });
     }
 
     const match = session.round[session.currentMatch];
@@ -54,3 +54,4 @@ module.exports = {
     }
   }
 };
+
